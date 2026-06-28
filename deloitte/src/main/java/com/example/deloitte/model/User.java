@@ -1,11 +1,13 @@
 package com.example.deloitte.model;
 
 import jakarta.persistence.*;
-
-import javax.print.attribute.standard.MediaSize;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "users")
+@Getter
+@Setter
 public class User {
 
     @Id
@@ -13,42 +15,10 @@ public class User {
     private int id;
 
     @Column(unique = true)
-    private String userName;
+    private String username;
 
     private String password;
 
     @Column(nullable = false)
-    private int mob;
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public String getUserName() {
-        return userName;
-    }
-
-    public void setUserName(String userName) {
-        this.userName = userName;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public int getMob() {
-        return mob;
-    }
-
-    public void setMob(int mob) {
-        this.mob = mob;
-    }
+    private String email;
 }
